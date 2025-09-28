@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frederick Douglass Blvd Restaurants (110th–125th)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <style>
+    html, body, #map { height: 100%; margin: 0; }
+    .legend { background: white; padding: 8px 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .popup-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .popup-sub { font-size: 12px; color: #555; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    var map = L.map('map', { zoomControl: true }).setView([40.8068, -73.9555], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    var corridor = L.polyline([[40.7990, -73.9555],[40.8125, -73.9555]], {weight: 4, opacity: 0.6}).addTo(map);
+    var spots = [
+      { name: "Row House", addr: "2128 Frederick Douglass Blvd (at 115th)", rating: "Google 4.2★", beli: "N/A", lat: 40.8038, lon: -73.9555, gmaps: "https://www.google.com/maps?q=Row+House+2128+Frederick+Douglass+Blvd+NYC" },
+      { name: "Harlem Tavern", addr: "2153 Frederick Douglass Blvd (at 116th)", rating: "Google 4.1★", beli: "N/A", lat: 40.8049, lon: -73.9555, gmaps: "https://www.google.com/maps?q=Harlem+Tavern+2153+Frederick+Douglass+Blvd" },
+      { name: "BLVD Bistro", addr: "2149 Frederick Douglass Blvd (near 116th)", rating: "Google 4.3★", beli: "N/A", lat: 40.8048, lon: -73.9555, gmaps: "https://www.google.com/maps?q=BLVD+Bistro+2149+Frederick+Douglass+Blvd" },
+      { name: "BIXI", addr: "2164 Frederick Douglass Blvd (116th–117th)", rating: "Google 4.6★", beli: "N/A", lat: 40.8055, lon: -73.9555, gmaps: "https://www.google.com/maps?q=BIXI+2164+Frederick+Douglass+Blvd" },
+      { name: "Lido", addr: "2168 Frederick Douglass Blvd (116th–117th)", rating: "Google 4.5★", beli: "N/A", lat: 40.8056, lon: -73.9555, gmaps: "https://www.google.com/maps?q=Lido+2168+Frederick+Douglass+Blvd" },
+      { name: "Vinatería", addr: "2211 Frederick Douglass Blvd (118th–119th)", rating: "Google 4.4★", beli: "N/A", lat: 40.8079, lon: -73.9555, gmaps: "https://www.google.com/maps?q=Vinateria+2211+Frederick+Douglass+Blvd" },
+      { name: "Harlem Burger Co.", addr: "2190 Frederick Douglass Blvd (117th–118th)", rating: "Google 3.9★", beli: "N/A", lat: 40.8068, lon: -73.9555, gmaps: "https://www.google.com/maps?q=Harlem+Burger+Co+2190+Frederick+Douglass+Blvd" },
+      { name: "Levain Bakery (Harlem)", addr: "2167 Frederick Douglass Blvd (at 116th)", rating: "Google 4.7★", beli: "N/A", lat: 40.8049, lon: -73.9553, gmaps: "https://www.google.com/maps?q=Levain+Bakery+2167+Frederick+Douglass+Blvd" },
+      { name: "Melba’s", addr: "300 W 114th St (just off FDB)", rating: "Google 4.3★", beli: "N/A", lat: 40.8021, lon: -73.9560, gmaps: "https://www.google.com/maps?q=Melba%27s+300+W+114th+St+NYC" }
+    ];
+    var markers = [];
+    spots.forEach(function(s) {
+      var marker = L.marker([s.lat, s.lon]).addTo(map);
+      marker.bindPopup(
+        '<div class="popup-title">' + s.name + '</div>' +
+        '<div class="popup-sub">' + s.addr + '</div>' +
+        '<div class="popup-sub">' + (s.rating || '') + '</div>' +
+        '<div class="popup-sub">Beli: ' + (s.beli || 'N/A') + '</div>' +
+        '<div style="margin-top:6px;"><a href="' + s.gmaps + '" target="_blank" rel="noopener">Open in Google Maps</a></div>'
+      );
+      markers.push(marker);
+    });
+    var group = new L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.15));
+    var legend = L.control({position: 'topright'});
+    legend.onAdd = function () {
+      var div = L.DomUtil.create('div', 'legend');
+      div.innerHTML = '<b>Frederick Douglass Blvd</b><br/>110th → 125th corridor<br/><span style="font-size:11px;color:#666;">Ratings from Google (retrieved Sept 28, 2025)</span>';
+      return div;
+    };
+    legend.addTo(map);
+  </script>
+</body>
+</html>
